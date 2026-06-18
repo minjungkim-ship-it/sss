@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08 · 인사이트</title>
+<link href="https://cdn.jsdelivr.net/npm/pretendard@latest/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Pretendard',-apple-system,sans-serif;background:transparent;-webkit-font-smoothing:antialiased;}
+:root{--red:#FF385C;--red-d:#D42B47;--red-l:#FFF0F3;--red-m:#FFD6DE;--bg:#fff;--bg2:#F6F7F9;--bg3:#EEEEF0;--t1:#1a1a1a;--t2:#4a4f59;--t3:#999;--border:#E5E7EC;--dark:#1C1C1E;}
+@media(prefers-color-scheme:dark){:root{--bg:#1C1C1E;--bg2:#2C2C2E;--bg3:#3A3A3C;--t1:#F2F2F7;--t2:#AEAEB2;--t3:#636366;--border:#38383A;--red-l:#2D0F18;--red-m:#4D1525;}}
+.sec-banner{display:flex;align-items:center;gap:10px;background:var(--dark);padding:14px 22px;border-radius:14px 14px 0 0;}
+
+.lbl{font-size:18px;font-weight:900;color:var(--red);}
+.div{width:1px;height:17px;background:rgba(255,255,255,.2);margin:0 2px;}
+.ttl{font-size:15px;font-weight:700;color:#fff;}
+.card{background:var(--bg2);border-radius:0 0 14px 14px;border:1px solid var(--border);border-top:none;padding:20px 20px 16px;}
+.ic-hd{display:flex;align-items:flex-start;gap:13px;margin-bottom:16px;}
+.ic-box{width:42px;height:42px;border-radius:11px;background:var(--bg3);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.ic-lbl{font-size:12px;font-weight:700;color:var(--red);letter-spacing:.06em;margin-bottom:3px;}
+.ic-ttl{font-size:15px;font-weight:700;color:var(--t1);}
+.ins-list{display:flex;flex-direction:column;gap:12px;}
+.ins{background:var(--bg);border-radius:10px;border:1px solid var(--border);padding:15px 17px;border-left:3px solid var(--red);}
+.ins-title{font-size:15px;font-weight:700;color:var(--t1);margin-bottom:7px;}
+.ins-title mark{background:var(--red-l);color:var(--red-d);padding:1px 5px;border-radius:4px;font-weight:700;}
+.ins-body{font-size:14px;color:var(--t2);line-height:1.8;margin-bottom:9px;}
+.ins-tip{background:var(--bg2);border-radius:6px;padding:9px 13px;font-size:12.5px;color:var(--t2);line-height:1.75;}
+.ins-tip strong{color:var(--red);}
+.caption{display:none;}
+
+@keyframes dot-pulse{0%,100%{opacity:1}50%{opacity:0.15}}.dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0;animation:dot-pulse 1.8s ease-in-out infinite;}@media(prefers-color-scheme:dark){.sec-banner{border:1px solid rgba(255,255,255,.1);border-bottom:none;background:#111;}.card{border-color:rgba(255,255,255,.08);}}@media(max-width:480px){.card{padding:16px 14px 14px;}.ins{padding:12px 14px;}.ins-title{font-size:14px;}.ins-body{font-size:13px;line-height:1.75;}.ins-tip{font-size:11.5px;padding:8px 11px;}}@media(prefers-color-scheme:dark){html,body{background:#191919 !important;}}</style>
+</head><body>
+<div class="sec-banner"><span class="dot"></span><span class="lbl">Keyword</span><span class="div"></span><span class="ttl">이번 주 인사이트</span></div>
+<div class="card">
+  <div class="ic-hd">
+    <div class="ic-box">💡</div>
+    <div>
+      <div class="ic-lbl">● Weekly Insight</div>
+      <div class="ic-ttl">이번 주 인사이트</div>
+    </div>
+  </div>
+  <div class="ins-list" id="insList"></div>
+</div>
+
+<script>
+/* ★ DATA ZONE ★ */
+const INSIGHTS=[
+  {
+    title:'이번 주 인기 키워드는 <mark>팔찌</mark>입니다',
+    body:'팔찌가 전주 대비 ▲8 상승하며 19위를 기록했습니다. 여름 시즌에는 액세서리를 활용한 스타일링 수요가 증가하는 경향이 있습니다. 이번 주에는 팔찌뿐만 아니라 목걸이 (15위), 반지 (26위) 등 액세서리 관련 키워드가 함께 상승하며 패션 소품 전반에 대한 관심 확대가 확인되었습니다.',
+    tip:'팔찌·반지·목걸이 등 <strong>패션 소품을 운영 중</strong>이시라면 상품 노출 및 광고 운영을 확대해보세요. 의류 셀러라면 액세서리와 함께한 <strong>코디컷</strong>으로 구매 전환율을 높여보시는 것을 권장드립니다.',
+  },
+  {
+    title:'<mark>뷰티·헬스</mark> 관련 키워드가 강세를 보이고 있습니다',
+    body:'급상승 키워드에서 괄사 (+180%), 바디스크럽 (+162%), 단백질 쉐이크 (+139%) 등이 높은 상승률을 기록했습니다. 여름 시즌 본격화와 함께 바디케어·다이어트 관련 탐색이 증가하고 있으며, 휴가철을 앞두고 자기관리 수요가 확대되는 흐름이 확인됩니다.',
+    tip:'뷰티·헬스 카테고리를 운영 중이라면 <strong>바디케어, 운동 보조</strong> 상품 노출을 함께 강화해보시는 것을 추천드립니다.',
+  },
+  {
+    title:'<mark>식품·생활</mark> 카테고리도 함께 성장하고 있습니다',
+    body:'뱅지순례 (+165.1%), 빵 (+150.9%), 딸기 (+135.2%) 등 식품 키워드와 함께 화장품 정리함, 가루 네일팁, 비누 크런치 등 생활·취미 키워드도 상승세를 보였습니다. 소비자 관심이 의류·잡화에 국한되지 않고 식품·뷰티·생활용품 전반으로 확산되고 있습니다.',
+    tip:'취미·생활용품·뷰티 카테고리를 운영 중이시라면 <strong>관련 키워드를 상품명 및 광고 운영에 적극 활용</strong>해 보시는 것을 추천드립니다.',
+  },
+];
+const le=document.getElementById('insList');
+INSIGHTS.forEach(d=>{
+  le.innerHTML+=`<div class="ins">
+    <div class="ins-title">✔ ${d.title}</div>
+    <div class="ins-body">${d.body}</div>
+    <div class="ins-tip">${d.tip}</div>
+  </div>`;
+});
+</script>
+</body></html>
